@@ -1,0 +1,42 @@
+entity Book {
+    title String required
+    isbn String required
+    price Float
+}
+
+entity Author {
+    firstName String required
+    lastName String required
+    email String
+}
+
+entity Genre {
+    name String required
+}
+
+entity Member {
+    firstName String required
+    lastName String required
+    email String required
+    loanDate LocalDate
+    returnDate LocalDate
+    memberType MemberType
+}
+
+enum MemberType {
+    STANDARD, PREMIUM, STUDENT
+}
+
+relationship OneToOne {
+    Member{book} to Book
+}
+
+relationship OneToMany {
+    Author{books} to Book{author}
+}
+
+relationship ManyToMany {
+    Book{genres} to Genre{books}
+}
+
+paginate Book, Author, Genre, Member with pagination
